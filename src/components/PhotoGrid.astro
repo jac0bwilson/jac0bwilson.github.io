@@ -43,39 +43,37 @@ const photos: Photo[] = sortedResources.map((resource) => {
 ---
 
 <div class="flex flex-wrap gap-4">
-    {
-        photos.map((photo, index) => {
-            return (
-                <a
-                    class="group focus:ring-accent focus:ring-offset-background relative grow cursor-zoom-in overflow-hidden rounded-xl shadow-sm transition-all duration-300 ease-in-out hover:scale-[1.01] hover:shadow-xl focus:ring-2 focus:ring-offset-4 focus:outline-none"
-                    href={photo.fullUrl}
-                    data-photo-trigger
-                    data-photo-index={index}
+    {photos.map((photo, index) => {
+        return (
+            <a
+                class="group focus:ring-accent focus:ring-offset-background relative grow cursor-zoom-in overflow-hidden rounded-xl shadow-sm transition-all duration-300 ease-in-out hover:scale-[1.01] hover:shadow-xl focus:ring-2 focus:ring-offset-4 focus:outline-none"
+                href={photo.fullUrl}
+                data-photo-trigger
+                data-photo-index={index}
+                style={{
+                    flexBasis: `${photo.flexBasis}px`,
+                    flexGrow: photo.aspectRatio * 100,
+                    maxWidth: '100%',
+                }}
+                aria-label={`View ${photo.alt} larger`}
+            >
+                <i
                     style={{
-                        flexBasis: `${photo.flexBasis}px`,
-                        flexGrow: photo.aspectRatio * 100,
-                        maxWidth: '100%',
+                        paddingBottom: `${(photo.height / photo.width) * 100}%`,
                     }}
-                    aria-label={`View ${photo.alt} larger`}
-                >
-                    <i
-                        style={{
-                            paddingBottom: `${(photo.height / photo.width) * 100}%`,
-                        }}
-                        class="block"
-                    />
+                    class="block"
+                />
 
-                    <Image
-                        class="absolute inset-0 h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]"
-                        src={photo.thumbnailUrl}
-                        width={photo.width}
-                        height={photo.height}
-                        alt={photo.alt}
-                    />
-                </a>
-            );
-        })
-    }
+                <Image
+                    class="absolute inset-0 h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]"
+                    src={photo.thumbnailUrl}
+                    width={photo.width}
+                    height={photo.height}
+                    alt={photo.alt}
+                />
+            </a>
+        );
+    })}
     <div class="grow-[999] basis-[500px]"></div>
 </div>
 <PhotoLightbox photos={photos} />

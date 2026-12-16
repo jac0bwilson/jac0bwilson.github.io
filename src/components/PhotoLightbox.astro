@@ -18,9 +18,7 @@ const lightboxLinkClass = `${elevatedControlClass} h-10 gap-2 px-3 text-sm font-
     data-photo-dialog
     aria-label="Expanded photo viewer"
 >
-    <div
-        class="grid h-[100dvh] w-[100dvw] grid-rows-[auto_1fr_auto] gap-3 p-3 sm:p-5"
-    >
+    <div class="grid h-[100dvh] w-[100dvw] grid-rows-[auto_1fr_auto] gap-3 p-3 sm:p-5">
         <div class="flex items-center justify-end gap-2">
             <a
                 class={lightboxLinkClass}
@@ -30,7 +28,9 @@ const lightboxLinkClass = `${elevatedControlClass} h-10 gap-2 px-3 text-sm font-
                 rel="noreferrer"
             >
                 Open original
-                <span aria-hidden="true" class="shrink-0 text-xs">↗</span>
+                <span aria-hidden="true" class="shrink-0 text-xs">
+                    ↗
+                </span>
             </a>
             <button
                 class={lightboxIconButtonClass}
@@ -64,16 +64,14 @@ const lightboxLinkClass = `${elevatedControlClass} h-10 gap-2 px-3 text-sm font-
                 data-photo-previous-zone
                 tabindex="-1"
                 aria-hidden="true"
-            >
-            </button>
+            ></button>
             <button
                 class="absolute inset-y-0 right-0 z-10 w-1/2 focus:outline-none"
                 type="button"
                 data-photo-next-zone
                 tabindex="-1"
                 aria-hidden="true"
-            >
-            </button>
+            ></button>
             <button
                 class:list={[lightboxArrowButtonClass, 'left-0']}
                 type="button"

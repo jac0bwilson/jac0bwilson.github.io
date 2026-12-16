@@ -64,15 +64,11 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary" />
     </head>
-    <body
-        class="text-foreground bg-background dark:bg-stone-900 dark:text-stone-200"
-    >
+    <body class="text-foreground bg-background dark:bg-stone-900 dark:text-stone-200">
         <div class="relative flex min-h-screen flex-col">
             <NavigationBar currentPath={Astro.url.pathname} />
 
-            <div
-                class="container mx-auto max-w-6xl grow space-y-4 px-8 pt-8 pb-8"
-            >
+            <div class="container mx-auto max-w-6xl grow space-y-4 px-8 pt-8 pb-8">
                 <slot />
             </div>
         </div>
