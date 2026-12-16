@@ -5,12 +5,20 @@ import { file, glob } from 'astro/loaders';
 const career = defineCollection({
     loader: glob({ base: 'src/data/career', pattern: '**/*.md' }),
     schema: z.object({
-        position: z.number(),
         company: z.string(),
-        role: z.string(),
-        start: z.string(),
-        end: z.string(),
-        location: z.string(),
+        roles: z.array(
+            z.object({
+                position: z.number(),
+                role: z.string(),
+                start: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/),
+                end: z
+                    .string()
+                    .regex(/^\d{4}-(0[1-9]|1[0-2])$/)
+                    .nullable(),
+                location: z.string(),
+                description: z.string(),
+            }),
+        ),
     }),
 });
 
